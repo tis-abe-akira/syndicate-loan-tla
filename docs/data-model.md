@@ -174,7 +174,7 @@ erDiagram
 | answer | VARCHAR(20) | `ACCEPTED`, `DECLINED`, `INCREASED` |
 | amount | NUMERIC(15,0) | 0 以上 |
 | status | VARCHAR(20) | `IN_REVIEW`, `APPROVED`, `REJECTED`, `REMANDED` |
-| applied | BOOLEAN | 承認で拠出の回答を確定させたか |
+| applied | BOOLEAN | 決裁で拠出の回答を確定させたか(承認、または否決による辞退の確定) |
 | submitted_at, decided_at | TIMESTAMP | |
 
 - 承認で回答を確定させるのは、ドローダウンが `REQUESTED`、版が今の版、回答が `PENDING` のときだけ。それ以外の承認は `applied = false`。

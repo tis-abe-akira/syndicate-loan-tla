@@ -77,7 +77,7 @@ erDiagram
 | deal_id, organization_id | BIGINT | PK, FK |
 | role | VARCHAR(20) | `LEAD_ARRANGER`, `INVESTOR` |
 | status | VARCHAR(20) | `INVITED`, `ACCEPTED`, `DECLINED` |
-| commitment_amount | NUMERIC(15,0) | `ACCEPTED` なら 1 以上、それ以外は NULL |
+| commitment_amount | NUMERIC(15,0) | `INVESTOR` で `ACCEPTED` なら 1 以上、それ以外(リード銀行を含む)は NULL |
 
 - 融資案件ごとに `LEAD_ARRANGER` はちょうど 1 行で、`deal.lead_organization_id` と同じ。状態は `ACCEPTED`、`commitment_amount` は NULL(リード銀行の持分は応諾額で裏付けない。spec の `leadShare`)。
 - 回答を変えられるのは `deal.status = PREPARING` のときだけ(`FixParticipationLock`)。

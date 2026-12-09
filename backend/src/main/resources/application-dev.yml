@@ -1,0 +1,5 @@
+# 開発用(spring.profiles.active=dev)。./mvnw spring-boot:test-run は、このプロファイルで起動する(pom.xml)。
+spring:
+  flyway:
+    # 画面を試すためのサンプルの組織を、dev のときだけ入れる。
+    locations: classpath:db/migration,classpath:db/dev-seed

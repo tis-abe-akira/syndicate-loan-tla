@@ -1,7 +1,10 @@
 package com.example.syndicateloan.organization.persistence;
 
+import static com.example.syndicateloan.shared.domain.ErrorCode.ORGANIZATION_NAME_TAKEN;
+
 import com.example.syndicateloan.organization.domain.Organization;
 import com.example.syndicateloan.organization.domain.OrganizationKind;
+import com.example.syndicateloan.shared.domain.DomainException;
 import com.example.syndicateloan.shared.domain.OrganizationId;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -22,18 +25,15 @@ public class OrganizationRepository {
         this.jdbc = jdbc;
     }
 
+    /** 組織名がすでにあれば何も書かず、ORGANIZATION_NAME_TAKEN で拒む(登録が並んでも同じ)。 */
     public void insert(Organization organization) {
-        jdbc.sql("INSERT INTO organization (id, name, kind) VALUES (?, ?, ?)")
+        int inserted = jdbc.sql("INSERT INTO organization (id, name, kind) VALUES (?, ?, ?) ON CONFLICT (name) DO NOTHING")
                 .params(organization.id().value(), organization.name(), organization.kind().name())
                 .update();
-    }
-
-    public boolean existsByName(String name) {
-        return jdbc.sql("SELECT count(*) FROM organization WHERE name = ?")
-                        .param(name)
-                        .query(Long.class)
-                        .single()
-                > 0;
+        if (inserted == 0) {
+            throw new DomainException(
+                    ORGANIZATION_NAME_TAKEN, "組織名 " + organization.name() + " はすでに登録されている");
+        }
     }
 
     public Optional<Organization> find(OrganizationId id) {

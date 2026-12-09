@@ -1,7 +1,6 @@
 package com.example.syndicateloan.organization.application;
 
 import static com.example.syndicateloan.shared.domain.ErrorCode.ORGANIZATION_KIND_MISMATCH;
-import static com.example.syndicateloan.shared.domain.ErrorCode.ORGANIZATION_NAME_TAKEN;
 import static com.example.syndicateloan.shared.domain.ErrorCode.ORGANIZATION_NOT_FOUND;
 
 import com.example.syndicateloan.organization.domain.Organization;
@@ -29,9 +28,6 @@ public class OrganizationService {
 
     @Transactional
     public Organization register(String name, OrganizationKind kind) {
-        if (organizations.existsByName(name)) {
-            throw new DomainException(ORGANIZATION_NAME_TAKEN, "組織名 " + name + " はすでに登録されている");
-        }
         Organization organization = new Organization(new OrganizationId(ids.next()), name, kind);
         organizations.insert(organization);
         return organization;

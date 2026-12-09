@@ -1,0 +1,33 @@
+[tools]
+java = "temurin-25"
+
+[tasks."setup:tla"]
+description = "tla2tools.jar を取得してキャッシュする"
+run = "./spec/run-tlc.sh --setup-only"
+
+[tasks."tlc:bugs"]
+description = "仕様どおりのモデルで反例を出す(すべて失敗するのが期待どおり)"
+run = """
+for c in Formation_BugParticipation Formation_BugDecline \
+         Drawdown_BugExcess Drawdown_BugRejected \
+         Repayment_BugCompleted Repayment_BugStranded Repayment_BugOverdue; do
+  ./spec/run-tlc.sh "$c" || echo ">>> $c: 反例あり(期待どおり)"
+done
+"""
+
+[tasks."tlc:fixed"]
+description = "修正案を入れたモデルを網羅検査する(すべて成功するのが期待どおり。Drawdown は数分かかる)"
+run = "./spec/run-tlc.sh Formation_Fixed Repayment_Fixed Drawdown_Fixed"
+
+[tasks."tlc:formation"]
+run = "./spec/run-tlc.sh Formation_BugParticipation Formation_BugDecline Formation_Fixed || true"
+
+[tasks."tlc:drawdown"]
+run = "./spec/run-tlc.sh Drawdown_BugExcess Drawdown_BugRejected Drawdown_Fixed || true"
+
+[tasks."tlc:repayment"]
+run = "./spec/run-tlc.sh Repayment_BugCompleted Repayment_BugStranded Repayment_BugOverdue Repayment_Fixed || true"
+
+[tasks."tlc:checks"]
+description = "README 第 5 節の確認(仕様どおりでも成り立つ不変条件、版の検査のミューテーション)。数分〜十数分かかる"
+run = "./spec/run-tlc.sh Repayment_AsSpecSafety Drawdown_AsSpecSafety Drawdown_MutantNoRevision"

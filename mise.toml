@@ -37,6 +37,11 @@ description = "バックエンドのテスト一式(単体・性質・API・Arch
 dir = "backend"
 run = "./mvnw -B verify"
 
+[tasks."pit:backend"]
+description = "集約(domain)のミューテーションテスト。レポートは backend/target/pit-reports/index.html"
+dir = "backend"
+run = "./mvnw -B test-compile org.pitest:pitest-maven:mutationCoverage"
+
 [tasks."dev:backend"]
 description = "バックエンドを開発用に起動する(Testcontainers の PostgreSQL、サンプルの組織入り、http://localhost:18080/api)"
 dir = "backend"

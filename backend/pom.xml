@@ -22,6 +22,8 @@
         <springdoc.version>3.2.0</springdoc.version>
         <archunit.version>1.5.1</archunit.version>
         <jqwik.version>1.10.2</jqwik.version>
+        <pitest.version>1.30.2</pitest.version>
+        <pitest-junit5.version>1.2.3</pitest-junit5.version>
     </properties>
 
     <dependencies>
@@ -103,6 +105,38 @@
                 <configuration>
                     <!-- 規則の理由(日本語)を、失敗メッセージで文字化けさせない -->
                     <argLine>-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8</argLine>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!--
+                  ミューテーションテスト(mise run pit:backend)。対象は純粋な集約(domain)と、その単体テスト・性質テスト。
+                  verify には結び付けない(数分かかるため)。
+                -->
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>${pitest.version}</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-junit5-plugin</artifactId>
+                        <version>${pitest-junit5.version}</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <targetClasses>
+                        <param>com.example.syndicateloan.*.domain.*</param>
+                    </targetClasses>
+                    <targetTests>
+                        <param>com.example.syndicateloan.*.domain.*Test</param>
+                    </targetTests>
+                    <threads>4</threads>
+                    <!-- 測った値は 95%(400/420)。乱択の性質テストのぶれを見込んで、数ポイント下を下限にする -->
+                    <mutationThreshold>92</mutationThreshold>
+                    <timestampedReports>false</timestampedReports>
+                    <outputFormats>
+                        <param>HTML</param>
+                        <param>XML</param>
+                    </outputFormats>
                 </configuration>
             </plugin>
         </plugins>

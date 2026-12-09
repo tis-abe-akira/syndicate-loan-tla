@@ -57,6 +57,10 @@ class RepaymentScheduleTest {
 
         assertThat(rows).extracting(Installment::principal).containsExactly(34L, 34L, 32L);
         assertThat(rows).extracting(Installment::interest).containsExactly(0L, 0L, 0L);
+        // 割り切れるときは切り上げない
+        assertThat(RepaymentSchedule.build(90, BigDecimal.ZERO, 3, RepaymentMethod.EQUAL_INSTALLMENT, DRAWDOWN))
+                .extracting(Installment::principal)
+                .containsExactly(30L, 30L, 30L);
     }
 
     @Test

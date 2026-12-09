@@ -9,6 +9,7 @@ package com.example.syndicateloan.shared.domain;
 public enum ErrorCode {
     // 共通
     ORGANIZATION_NOT_FOUND(Kind.NOT_FOUND),
+    ORGANIZATION_NAME_TAKEN(Kind.CONFLICT),
     ORGANIZATION_KIND_MISMATCH(Kind.INVALID),
     INVALID_TRANSITION(Kind.CONFLICT),
     APPROVAL_NOT_FOUND(Kind.NOT_FOUND),

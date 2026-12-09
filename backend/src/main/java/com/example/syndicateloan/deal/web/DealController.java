@@ -8,9 +8,9 @@ import com.example.syndicateloan.deal.domain.FormationApprovalStatus;
 import com.example.syndicateloan.deal.domain.ParticipantRole;
 import com.example.syndicateloan.deal.domain.ParticipationStatus;
 import com.example.syndicateloan.organization.application.OrganizationService;
-import com.example.syndicateloan.shared.domain.ApprovalDecision;
 import com.example.syndicateloan.shared.domain.OrganizationId;
 import com.example.syndicateloan.shared.domain.SharePie;
+import com.example.syndicateloan.shared.web.DecisionRequest;
 import com.example.syndicateloan.shared.web.ShareView;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -59,8 +59,6 @@ public class DealController {
     /** ファシリティの組成・修正。持分はリード銀行の分も含む。 */
     public record FormFacilityRequest(
             @NotNull LocalDate startDate, @NotNull LocalDate endDate, @NotEmpty List<@Valid ShareRequest> shares) {}
-
-    public record DecisionRequest(@NotNull ApprovalDecision decision) {}
 
     // ------------------------------------------------------------------ 応答
 

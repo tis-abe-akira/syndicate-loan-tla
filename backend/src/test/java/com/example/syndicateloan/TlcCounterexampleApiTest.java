@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.example.syndicateloan.lending.application.OverdueCheckJob;
 import com.example.syndicateloan.support.Api;
-import com.example.syndicateloan.support.ApiTest;
+import com.example.syndicateloan.support.IntegrationTest;
 import com.example.syndicateloan.support.FormationSteps;
 import com.example.syndicateloan.support.LendingSteps;
 import com.example.syndicateloan.support.MutableClock;
@@ -20,7 +20,7 @@ import org.springframework.test.web.servlet.assertj.MockMvcTester;
  * README 第 4 節の発見事項 F-1〜F-6 について、TLC が出した反例の手順を HTTP でそのまま送り、修正版の振る舞い
  * (反例の最後の手が拒まれるか、反例が詰まった先へ進めること)を確かめる。
  */
-@ApiTest
+@IntegrationTest
 class TlcCounterexampleApiTest {
 
     @Autowired

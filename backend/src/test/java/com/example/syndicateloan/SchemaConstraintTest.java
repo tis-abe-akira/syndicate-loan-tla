@@ -3,22 +3,20 @@ package com.example.syndicateloan;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.example.syndicateloan.support.TestcontainersConfiguration;
+import com.example.syndicateloan.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
  * V1 の CHECK と部分ユニーク索引が、docs/data-model.md のとおりに不正な行を拒むこと。
- * 特に、NULL になりうる列の CHECK が NULL を素通りさせないこと。各テストはロールバックする。
+ * 特に、NULL になりうる列の CHECK が NULL を素通りさせないこと。各テストはロールバックする
+ * (API のテストと同じ Spring の文脈と PostgreSQL を使う)。
  */
-@SpringBootTest
-@Import(TestcontainersConfiguration.class)
+@IntegrationTest
 @Transactional
 class SchemaConstraintTest {
 

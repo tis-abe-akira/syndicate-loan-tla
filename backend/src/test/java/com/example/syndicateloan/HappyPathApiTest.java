@@ -3,7 +3,7 @@ package com.example.syndicateloan;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.example.syndicateloan.support.Api;
-import com.example.syndicateloan.support.ApiTest;
+import com.example.syndicateloan.support.IntegrationTest;
 import com.example.syndicateloan.support.FormationSteps;
 import com.example.syndicateloan.support.LendingSteps;
 import com.example.syndicateloan.support.MutableClock;
@@ -15,7 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
 /** 組成 → ドローダウン → 実行 → すべての返済 → 完済、の一本道を HTTP で通す。 */
-@ApiTest
+@IntegrationTest
 class HappyPathApiTest {
 
     @Autowired

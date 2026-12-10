@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: syndicate-loan-tla
+  datasource:
+    # 既定はローカルの PostgreSQL。開発では ./mvnw spring-boot:test-run(Testcontainers)を使う。
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:${SYNDICATE_LOAN_DB_PORT:55432}/syndicate_loan}
+    username: ${DATABASE_USERNAME:syndicate_loan}
+    password: ${DATABASE_PASSWORD:syndicate_loan}
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  # 8080 は他のアプリが使っていることがあるので避ける。
+  port: ${SERVER_PORT:18080}
+
+springdoc:
+  paths-to-match: /api/**
+
+syndicate-loan:
+  # 返済日を過ぎた未入金を遅延にする日次の処理(FR-017、FixOverdue)。日本時間の 0:05 に動かす。
+  overdue-check-cron: "0 5 0 * * *"

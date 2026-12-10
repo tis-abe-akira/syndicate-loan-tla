@@ -31,3 +31,18 @@ run = "./spec/run-tlc.sh Repayment_BugCompleted Repayment_BugStranded Repayment_
 [tasks."tlc:checks"]
 description = "README 第 5 節の確認(仕様どおりでも成り立つ不変条件、版の検査のミューテーション)。数分〜十数分かかる"
 run = "./spec/run-tlc.sh Repayment_AsSpecSafety Drawdown_AsSpecSafety Drawdown_MutantNoRevision"
+
+[tasks."test:backend"]
+description = "バックエンドのテスト一式(単体・性質・API・ArchUnit)。Docker が要る(Testcontainers)"
+dir = "backend"
+run = "./mvnw -B verify"
+
+[tasks."pit:backend"]
+description = "集約(domain)のミューテーションテスト。レポートは backend/target/pit-reports/index.html"
+dir = "backend"
+run = "./mvnw -B test-compile org.pitest:pitest-maven:mutationCoverage"
+
+[tasks."dev:backend"]
+description = "バックエンドを開発用に起動する(Testcontainers の PostgreSQL、サンプルの組織入り、http://localhost:18080/api)"
+dir = "backend"
+run = "./mvnw spring-boot:test-run"

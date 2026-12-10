@@ -1,6 +1,6 @@
 # バックエンド
 
-`spec/*.tla` の修正版(`Fix*` = TRUE)を、[docs/data-model.md](../docs/data-model.md) のデータモデルの上に Spring Boot で書いたものです。画面(`frontend/`、これから)から使う API を `/api` に出します。
+`spec/*.tla` の修正版(`Fix*` = TRUE)を、[docs/data-model.md](../docs/data-model.md) のデータモデルの上に Spring Boot で書いたものです。[画面](../frontend/README.md)から使う API を `/api` に出します。
 
 ## 動かす
 

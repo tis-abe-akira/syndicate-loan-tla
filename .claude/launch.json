@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "mise",
+      "runtimeArgs": ["run", "dev:backend"],
+      "port": 18080
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "mise",
+      "runtimeArgs": ["run", "dev:frontend"],
+      "port": 5173
+    }
+  ]
+}

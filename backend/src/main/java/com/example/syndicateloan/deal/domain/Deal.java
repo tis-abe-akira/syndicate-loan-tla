@@ -3,6 +3,7 @@ package com.example.syndicateloan.deal.domain;
 import static com.example.syndicateloan.shared.domain.ErrorCode.ALREADY_PARTICIPATING;
 import static com.example.syndicateloan.shared.domain.ErrorCode.APPROVAL_NOT_FOUND;
 import static com.example.syndicateloan.shared.domain.ErrorCode.APPROVAL_NOT_IN_REVIEW;
+import static com.example.syndicateloan.shared.domain.ErrorCode.FORMATION_APPROVAL_VOIDED;
 import static com.example.syndicateloan.shared.domain.ErrorCode.DEAL_NOT_PREPARING;
 import static com.example.syndicateloan.shared.domain.ErrorCode.EMPTY_COMMITMENT;
 import static com.example.syndicateloan.shared.domain.ErrorCode.FACILITY_NOT_DRAFTED;
@@ -174,6 +175,9 @@ public record Deal(
             return Result.err(APPROVAL_NOT_FOUND, "組成の稟議 " + approvalId + " はこの融資案件にない");
         }
         FormationApproval approval = found.get();
+        if (approval.status() == FormationApprovalStatus.VOID) {
+            return Result.err(FORMATION_APPROVAL_VOIDED, "組成の稟議 " + approvalId + " は謝絶で無効になっている");
+        }
         if (approval.status() != FormationApprovalStatus.IN_REVIEW) {
             return Result.err(APPROVAL_NOT_IN_REVIEW, "組成の稟議 " + approvalId + " は判断待ちでない(" + approval.status() + ")");
         }

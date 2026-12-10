@@ -82,7 +82,7 @@ export const FINDING_BY_CODE: Readonly<Record<string, FindingId>> = {
   PARTICIPATION_LOCKED: 'F-1',
   SHARES_NOT_BACKED: 'F-1',
   // F-2: 謝絶で無効になった組成の稟議は承認できない
-  APPROVAL_NOT_IN_REVIEW: 'F-2',
+  FORMATION_APPROVAL_VOIDED: 'F-2',
   // F-3: 合計が引き出す額と違えば指定し直す。指定し直した後の合計は引き出す額に合わせる
   CONTRIBUTIONS_DO_NOT_MATCH_AMOUNT: 'F-3',
   CONTRIBUTIONS_MATCH_AMOUNT: 'F-3',

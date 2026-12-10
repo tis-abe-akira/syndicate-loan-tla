@@ -5,7 +5,7 @@ describe('findingForCode', () => {
   it.each([
     ['PARTICIPATION_LOCKED', 'F-1'],
     ['SHARES_NOT_BACKED', 'F-1'],
-    ['APPROVAL_NOT_IN_REVIEW', 'F-2'],
+    ['FORMATION_APPROVAL_VOIDED', 'F-2'],
     ['CONTRIBUTIONS_DO_NOT_MATCH_AMOUNT', 'F-3'],
     ['RESPECIFIED_TOTAL_MISMATCH', 'F-3'],
     ['ANSWER_ALREADY_CONFIRMED', 'F-4'],
@@ -16,6 +16,7 @@ describe('findingForCode', () => {
 
   it('発見事項と関係のないコードと、code のない拒否には発見事項がない', () => {
     expect(findingForCode('NOT_EXECUTION_DATE')).toBeNull()
+    expect(findingForCode('APPROVAL_NOT_IN_REVIEW')).toBeNull()
     expect(findingForCode('VALIDATION_FAILED')).toBeNull()
     expect(findingForCode(null)).toBeNull()
   })

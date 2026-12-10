@@ -25,6 +25,8 @@ public enum ErrorCode {
     PARTICIPANT_NOT_FOUND(Kind.NOT_FOUND),
     /** 組成の稟議の起案以降は参加の回答を変えられない(F-1、FixParticipationLock)。 */
     PARTICIPATION_LOCKED(Kind.CONFLICT),
+    /** 謝絶で無効になった組成の稟議は決裁できない(F-2、FixApprovalGuard)。 */
+    FORMATION_APPROVAL_VOIDED(Kind.CONFLICT),
     INVALID_COMMITMENT(Kind.INVALID),
     INVALID_FACILITY_PERIOD(Kind.INVALID),
     SHARE_HOLDER_NOT_PARTICIPANT(Kind.INVALID),

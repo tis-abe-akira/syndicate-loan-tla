@@ -91,7 +91,7 @@ class TlcCounterexampleApiTest {
         long approval = deal.latestApproval();
 
         api.post("/api/deals/" + deal.dealId + "/declination").expect(200);
-        deal.decide(approval, "APPROVE").rejected(409, "APPROVAL_NOT_IN_REVIEW");
+        deal.decide(approval, "APPROVE").rejected(409, "FORMATION_APPROVAL_VOIDED");
 
         Api.Response view = deal.view().expect(200);
         assertThat(view.<String>read("$.status")).isEqualTo("DECLINED");

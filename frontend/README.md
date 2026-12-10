@@ -60,7 +60,7 @@ Node は mise が入れます(`node = "24"`)。依存は `setup:frontend` が入
 |---|---|---|
 | `PARTICIPATION_LOCKED` | F-1 | 組成の稟議の起案の後に、参加者の応諾・見送りを押す |
 | `SHARES_NOT_BACKED` | F-1 | 応諾額を超える持分で組成する、または起案のときに持分が応諾額で裏付けられない |
-| `APPROVAL_NOT_IN_REVIEW` | F-2 | 謝絶で無効になった組成の稟議を決裁する |
+| `FORMATION_APPROVAL_VOIDED` | F-2 | 謝絶で無効になった組成の稟議を決裁する |
 | `CONTRIBUTIONS_DO_NOT_MATCH_AMOUNT` | F-3 | 確定額の合計が引き出す額と違うまま実行する |
 | `CONTRIBUTIONS_MATCH_AMOUNT` | F-3 | 合計が合っているのに指定し直す |
 | `RESPECIFIED_TOTAL_MISMATCH` | F-3 | 指定し直した後の合計が引き出す額と違う |
@@ -77,8 +77,7 @@ Node は mise が入れます(`node = "24"`)。依存は `setup:frontend` が入
 `CONTRIBUTIONS_MATCH_AMOUNT` は、このテストには出てきません。指定し直しの前提(FixRespecify)を破ったときのコードなので、F-3 に入れました。
 
 - F-6(初回の入金前の延滞)には拒否がありません。修正は「DRAFT のローンも延滞にする」という状態遷移を足すものだからです。印は、ローンの欄の「遅延を判定する」の横に置いています。
-- `APPROVAL_NOT_IN_REVIEW` は回答の稟議の決裁でも返ります(決まった後の稟議をもう一度決裁したとき)。そのときも F-2 の印が出ますが、F-2 が直接の原因ではありません。
-- 表にないコード(`ROW_NOT_DUE`、`NOT_EXECUTION_DATE`、`ANSWERS_PENDING` など)は、理由だけを出します。
+- 表にないコード(`ROW_NOT_DUE`、`NOT_EXECUTION_DATE`、`ANSWERS_PENDING`、決まった後の稟議をもう一度決裁したときの `APPROVAL_NOT_IN_REVIEW` など)は、理由だけを出します。
 
 ## 構成
 

@@ -16,6 +16,10 @@ server:
 
 springdoc:
   paths-to-match: /api/**
+  model-converters:
+    # 応答の @Nullable の項目を、OpenAPI でも null を許すと書く(画面の型を OpenAPI から作るため)。
+    java-nullable-property-customizer:
+      enabled: true
 
 syndicate-loan:
   # 返済日を過ぎた未入金を遅延にする日次の処理(FR-017、FixOverdue)。日本時間の 0:05 に動かす。

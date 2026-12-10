@@ -55,8 +55,8 @@ class DevClockApiTest {
     void a_missing_or_malformed_date_is_rejected() {
         Api api = new Api(mvc);
         LocalDate before = businessClock.today();
-        api.put("/api/dev/clock", Map.of()).expect(400);
-        api.put("/api/dev/clock", Map.of("today", "2027-13-01")).expect(400);
+        api.put("/api/dev/clock", Map.of()).rejected(400, "VALIDATION_FAILED");
+        api.put("/api/dev/clock", Map.of("today", "2027-13-01")).rejected(400, "MALFORMED_REQUEST");
         assertThat(businessClock.today()).isEqualTo(before);
     }
 }

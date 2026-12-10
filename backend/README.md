@@ -77,6 +77,7 @@ com.example.syndicateloan
 | `TlcCounterexampleApiTest` | README 第 4 節の F-1〜F-6 の反例の手順を HTTP で送り、修正版どおりに振る舞うこと |
 | `HappyPathApiTest` | 組成 → ドローダウン → 実行 → すべての返済 → 完済 |
 | `SchemaConstraintTest` | V1 の CHECK と部分ユニーク索引が、不正な行を拒むこと |
+| `ProblemDetailsApiTest` | 形の正しくない要求(400)も `code` を持つ Problem Details で拒むこと |
 | `OptimisticLockTest` | 同じ版を読んだ 2 つの操作のうち、後の方が `CONCURRENT_UPDATE` で拒まれること |
 | `ArchitectureTest` | `domain` が Spring・JDBC に依存しない。`web` が DB に触れない |
 | `DevClockApiTest`・`DevClockNotExposedTest` | dev プロファイルだけが「今日」を動かす API を出し、業務の時計がそれに従うこと |

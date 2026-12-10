@@ -30,7 +30,7 @@ com.example.syndicateloan
 
 - 操作は、新しい集約か、型の付いたエラー(`ErrorCode`)を返します。状態の enum が、許す遷移を持ちます。
 - 書くときは `UPDATE ... WHERE version = ?` で、読んだ後に別の操作が書いていれば 409 で拒みます。
-- 「今日」は注入した `Clock`(日本時間)から取ります。テストは時計を動かします。
+- 「今日」は注入した `Clock`(日本時間)から取ります。テストと dev プロファイルは、動かせる時計(`MutableClock`)に替えます。
 - 遅延の判定(MarkOverdue)は、日次の処理(`syndicate-loan.overdue-check-cron`、既定は日本時間 0:05)と API の両方から動かします。
 
 ## API
@@ -52,6 +52,7 @@ com.example.syndicateloan
 | 実行・取消 | `POST .../drawdowns/{drawdownId}/execution`、`POST .../drawdowns/{drawdownId}/cancellation` |
 | 入金の記録 | `POST /api/facilities/{facilityId}/schedule-items/{scheduleItemId}/repayment` |
 | 遅延の判定 | `POST /api/facilities/{facilityId}/overdue-check` |
+| 「今日」の取得・変更(dev プロファイルだけ) | `GET` / `PUT /api/dev/clock` |
 
 操作の応答は、操作の後の集約の全体です。画面がそのまま描けるよう、組織名と導いた値を添えます(コミットメント額、利用可能額、元本の残高、確定した拠出額の合計、起案できるか、延滞か、入金の配分)。
 
@@ -78,6 +79,7 @@ com.example.syndicateloan
 | `SchemaConstraintTest` | V1 の CHECK と部分ユニーク索引が、不正な行を拒むこと |
 | `OptimisticLockTest` | 同じ版を読んだ 2 つの操作のうち、後の方が `CONCURRENT_UPDATE` で拒まれること |
 | `ArchitectureTest` | `domain` が Spring・JDBC に依存しない。`web` が DB に触れない |
+| `DevClockApiTest`・`DevClockNotExposedTest` | dev プロファイルだけが「今日」を動かす API を出し、業務の時計がそれに従うこと |
 
 ## 仕様から決めたこと
 
@@ -87,4 +89,4 @@ com.example.syndicateloan
 - **遅延の判定は冪等**: 遅延にするものがなければ何も書きません。日次の処理から何度動かしても同じです。
 - **画面の版(If-Match)はまだ受けません**: 排他は「読んでから書くまで」のあいだだけです。拠出の回答だけは、見ていた依頼額の版(`requestRevision`)を送り、違えば拒みます(UC-017 BR-005)。
 - **日時は TIMESTAMP(時差なし)**で、日本時間の壁時計の時刻を持ちます。
-- `dev:backend` は実際の時計で動くので、日付を進めて返済日を迎えることはできません(テストは時計を動かします)。
+- **開発用の時計**: dev プロファイル(`dev:backend`)では、「今日」を `PUT /api/dev/clock {"today": "2027-01-15"}` で動かせます。起動したときは実際の今日(日本時間)で、時刻はその日の 9:00 に止まります。実行日や返済日を画面から迎えるためのものです。他のプロファイルでは、この API はありません(404)。

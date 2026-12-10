@@ -3,11 +3,11 @@ package com.example.syndicateloan;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.example.syndicateloan.lending.application.OverdueCheckJob;
+import com.example.syndicateloan.shared.application.MutableClock;
 import com.example.syndicateloan.support.Api;
 import com.example.syndicateloan.support.IntegrationTest;
 import com.example.syndicateloan.support.FormationSteps;
 import com.example.syndicateloan.support.LendingSteps;
-import com.example.syndicateloan.support.MutableClock;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;

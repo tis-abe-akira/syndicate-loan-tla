@@ -1,0 +1,77 @@
+/*
+ * 色・文字・間隔の値。部品はここの変数だけを使い、色の値を直接書かない。
+ * 明暗は light-dark() で 1 か所に書く(OS の設定に従う)。
+ * 系列の色(参加金融機関ごとの色)は dataviz の検証済みの並び(明: #ffffff の面、暗: #191919 の面で検証)。
+ */
+:root {
+  color-scheme: light dark;
+
+  /* 面 */
+  --color-page: light-dark(#f5f4f0, #0f1012);
+  --color-surface: light-dark(#ffffff, #191919);
+  --color-surface-sunken: light-dark(#f9f8f5, #141516);
+  --color-hover: light-dark(rgb(11 11 11 / 0.04), rgb(255 255 255 / 0.05));
+
+  /* 文字 */
+  --color-ink: light-dark(#1b1c1e, #ececea);
+  --color-ink-secondary: light-dark(#62666d, #a0a3a8);
+  --color-ink-faint: light-dark(#8c9097, #74777c);
+
+  /* 罫線 */
+  --color-rule: light-dark(#e6e4de, #2a2c30);
+  --color-rule-strong: light-dark(#c9c6be, #474747);
+
+  /* 操作の色(リンク・主な操作) */
+  --color-accent: light-dark(#1f4e8c, #8ab4ef);
+  --color-accent-fill: light-dark(#1f4e8c, #2f6fc0);
+  --color-accent-fill-hover: light-dark(#183f72, #3b7fd3);
+  --color-on-accent: #ffffff;
+  --color-focus: light-dark(#2f6fc0, #8ab4ef);
+
+  /* 状態の調子(文字と、薄い地) */
+  --tone-good-ink: light-dark(#0b6b1d, #6fd17a);
+  --tone-good-bg: light-dark(#e5f3e7, #16301b);
+  --tone-progress-ink: light-dark(#875800, #f2bc54);
+  --tone-progress-bg: light-dark(#fcf1d8, #33290f);
+  --tone-bad-ink: light-dark(#b3261e, #f28b82);
+  --tone-bad-bg: light-dark(#fbe6e4, #3b1816);
+  --tone-neutral-ink: light-dark(#38475c, #b8c3d3);
+  --tone-neutral-bg: light-dark(#eaeef3, #232831);
+  --tone-muted-ink: light-dark(#6b6b6b, #9a9a9a);
+  --tone-muted-bg: light-dark(#efeeea, #232323);
+
+  /* 発見事項(F-1〜F-6)の印。状態の色と区別する */
+  --finding-ink: light-dark(#4b31b8, #bcaef7);
+  --finding-bg: light-dark(#eeeafd, #2a2348);
+  --finding-rule: light-dark(#c9bff5, #4a3f80);
+
+  /* 参加金融機関ごとの色(検証済みの順に割り当て、色を回さない) */
+  --series-1: light-dark(#257de0, #338ced);
+  --series-2: light-dark(#f47230, #e76624);
+  --series-3: light-dark(#00b894, #00a888);
+  --series-4: light-dark(#f2a600, #d28e05);
+  --series-5: light-dark(#ee7fac, #e24d8b);
+  --series-6: light-dark(#008a17, #0aac23);
+  --series-track: light-dark(#ecebe7, #2a2b2e);
+
+  /* 文字 */
+  --font-sans: system-ui, -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Segoe UI',
+    sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+
+  /* 間隔と角 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-pill: 999px;
+}

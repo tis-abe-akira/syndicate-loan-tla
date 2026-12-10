@@ -27,6 +27,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -73,7 +74,7 @@ public class DealController {
             DealStatus status,
             int version,
             List<ParticipantView> participants,
-            FacilityView facility,
+            @Nullable FacilityView facility,
             List<FormationApprovalView> approvals) {}
 
     public record ParticipantView(
@@ -81,7 +82,7 @@ public class DealController {
             String organizationName,
             ParticipantRole role,
             ParticipationStatus status,
-            Long commitmentAmount) {}
+            @Nullable Long commitmentAmount) {}
 
     public record FacilityView(
             long id,
@@ -92,7 +93,7 @@ public class DealController {
             List<ShareView> shares) {}
 
     public record FormationApprovalView(
-            long id, FormationApprovalStatus status, LocalDateTime submittedAt, LocalDateTime decidedAt) {}
+            long id, FormationApprovalStatus status, LocalDateTime submittedAt, @Nullable LocalDateTime decidedAt) {}
 
     private final DealService deals;
     private final OrganizationService organizations;

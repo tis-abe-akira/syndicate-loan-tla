@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import org.jspecify.annotations.Nullable;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -81,7 +82,7 @@ public class FacilityLendingController {
             long commitmentAmount,
             long availableAmount,
             List<ShareView> facilityShares,
-            LoanView loan,
+            @Nullable LoanView loan,
             List<DrawdownView> drawdowns) {}
 
     public record LoanView(long id, LoanStatus status, long outstandingPrincipal, List<ShareView> shares) {}
@@ -94,7 +95,7 @@ public class FacilityLendingController {
             int termMonths,
             RepaymentMethod repaymentMethod,
             DrawdownStatus status,
-            LocalDateTime executedAt,
+            @Nullable LocalDateTime executedAt,
             long confirmedTotal,
             List<ContributionView> contributions,
             List<ContributionApprovalView> approvals,
@@ -106,7 +107,7 @@ public class FacilityLendingController {
             long requestedAmount,
             int requestRevision,
             ContributionAnswer answer,
-            Long answeredAmount,
+            @Nullable Long answeredAmount,
             boolean canDraft) {}
 
     public record ContributionApprovalView(
@@ -119,7 +120,7 @@ public class FacilityLendingController {
             ContributionApprovalStatus status,
             boolean applied,
             LocalDateTime submittedAt,
-            LocalDateTime decidedAt) {}
+            @Nullable LocalDateTime decidedAt) {}
 
     public record ScheduleItemView(
             long id,
@@ -129,7 +130,7 @@ public class FacilityLendingController {
             long interest,
             boolean paid,
             boolean overdue,
-            LocalDate receivedOn,
+            @Nullable LocalDate receivedOn,
             List<DistributionView> distributions) {}
 
     public record DistributionView(long organizationId, String organizationName, long principal, long interest) {}

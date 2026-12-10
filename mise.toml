@@ -1,5 +1,6 @@
 [tools]
 java = "temurin-25"
+node = "24"
 
 [tasks."setup:tla"]
 description = "tla2tools.jar を取得してキャッシュする"
@@ -46,3 +47,28 @@ run = "./mvnw -B test-compile org.pitest:pitest-maven:mutationCoverage"
 description = "バックエンドを開発用に起動する(Testcontainers の PostgreSQL、サンプルの組織入り、http://localhost:18080/api)"
 dir = "backend"
 run = "./mvnw spring-boot:test-run"
+
+[tasks."setup:frontend"]
+description = "フロントエンドの依存を入れる(package-lock.json が変わったときだけ動く)"
+dir = "frontend"
+run = "npm ci --no-audit --no-fund"
+sources = ["package.json", "package-lock.json"]
+outputs = ["node_modules/.package-lock.json"]
+
+[tasks."dev:frontend"]
+description = "フロントエンドを開発用に起動する(http://localhost:5173、/api は 18080 のバックエンドへ)"
+depends = ["setup:frontend"]
+dir = "frontend"
+run = "npm run dev"
+
+[tasks."test:frontend"]
+description = "フロントエンドの型検査と Vitest(lib の単体テスト・部品のテスト)"
+depends = ["setup:frontend"]
+dir = "frontend"
+run = "npm run typecheck && npm test"
+
+[tasks."gen:api"]
+description = "起動中のバックエンドの OpenAPI から frontend/src/api/schema.gen.ts を作り直す(先に dev:backend を起動する)"
+depends = ["setup:frontend"]
+dir = "frontend"
+run = "npm run gen:api"

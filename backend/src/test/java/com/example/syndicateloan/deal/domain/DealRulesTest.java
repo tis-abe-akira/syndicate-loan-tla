@@ -3,6 +3,7 @@ package com.example.syndicateloan.deal.domain;
 import static com.example.syndicateloan.shared.domain.ErrorCode.ALREADY_PARTICIPATING;
 import static com.example.syndicateloan.shared.domain.ErrorCode.APPROVAL_NOT_FOUND;
 import static com.example.syndicateloan.shared.domain.ErrorCode.APPROVAL_NOT_IN_REVIEW;
+import static com.example.syndicateloan.shared.domain.ErrorCode.FORMATION_APPROVAL_VOIDED;
 import static com.example.syndicateloan.shared.domain.ErrorCode.DEAL_NOT_PREPARING;
 import static com.example.syndicateloan.shared.domain.ErrorCode.EMPTY_COMMITMENT;
 import static com.example.syndicateloan.shared.domain.ErrorCode.FACILITY_NOT_DRAFTED;
@@ -156,6 +157,9 @@ class DealRulesTest {
         assertThat(declined.status()).isEqualTo(DealStatus.DECLINED);
         assertThat(declined.facility()).isEmpty();
         assertThat(declined.approvals().getFirst().status()).isEqualTo(FormationApprovalStatus.VOID);
+        assertRejected(
+                declined.decideApproval(declined.approvals().getFirst().id(), ApprovalDecision.APPROVE, NOW),
+                FORMATION_APPROVAL_VOIDED);
 
         Deal formed = forming.decideApproval(forming.approvals().getFirst().id(), ApprovalDecision.APPROVE, NOW)
                 .orElseThrow();

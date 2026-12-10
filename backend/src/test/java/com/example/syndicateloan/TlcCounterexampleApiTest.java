@@ -3,11 +3,11 @@ package com.example.syndicateloan;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.example.syndicateloan.lending.application.OverdueCheckJob;
+import com.example.syndicateloan.shared.application.MutableClock;
 import com.example.syndicateloan.support.Api;
 import com.example.syndicateloan.support.IntegrationTest;
 import com.example.syndicateloan.support.FormationSteps;
 import com.example.syndicateloan.support.LendingSteps;
-import com.example.syndicateloan.support.MutableClock;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -91,7 +91,7 @@ class TlcCounterexampleApiTest {
         long approval = deal.latestApproval();
 
         api.post("/api/deals/" + deal.dealId + "/declination").expect(200);
-        deal.decide(approval, "APPROVE").rejected(409, "APPROVAL_NOT_IN_REVIEW");
+        deal.decide(approval, "APPROVE").rejected(409, "FORMATION_APPROVAL_VOIDED");
 
         Api.Response view = deal.view().expect(200);
         assertThat(view.<String>read("$.status")).isEqualTo("DECLINED");

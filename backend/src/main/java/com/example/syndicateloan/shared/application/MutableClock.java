@@ -1,4 +1,4 @@
-package com.example.syndicateloan.support;
+package com.example.syndicateloan.shared.application;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -7,7 +7,10 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.concurrent.atomic.AtomicReference;
 
-/** テストが「今日」を進める時計。業務日の 9:00(日本時間)に合わせる。 */
+/**
+ * 「今日」を動かせる時計。業務日の 9:00(日本時間)に合わせる。テストと、開発用の起動(dev プロファイルの
+ * {@link DevClockConfiguration})で使う。本番は実際の時計を使う。
+ */
 public final class MutableClock extends Clock {
 
     private static final ZoneId TOKYO = ZoneId.of("Asia/Tokyo");
